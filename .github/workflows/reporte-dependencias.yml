@@ -36,7 +36,8 @@ jobs:
 
       # 5. Buscar dependencias con versiones más nuevas
       - name: Buscar actualizaciones
-        run: ./mvnw -B org.codehaus.mojo:versions-maven-plugin:2.16.2:display-dependency-updates | tee actualizaciones.txt
+        run: ./mvnw -B org.codehaus.mojo:versions-maven-plugin:2.16.2:
+        display-dependency-updates | tee actualizaciones.txt
 
       # 6. Guardar los dos reportes para poder descargarlos
       - name: Guardar reportes
