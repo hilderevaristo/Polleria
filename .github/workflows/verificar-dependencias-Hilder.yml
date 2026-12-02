@@ -1,0 +1,29 @@
+name: Verificar Dependencias - hilder
+
+on:
+  push:
+    branches: [ hilder ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verificar-dependencias:
+    name: Verificar versiones de dependencias
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar codigo
+        uses: actions/checkout@v4
+
+      - name: Configurar Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      - name: Compilar y verificar dependencias
+        run: chmod +x mvnw && ./mvnw -B -DskipTests package
+
+      - name: Mostrar dependencias del proyecto
+        run: ./mvnw -B dependency:tree
